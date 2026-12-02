@@ -145,6 +145,13 @@ export interface AbstractIntegration {
    */
   get_settings: () => object;
   /**
+   * Returns system data of the current page: the widget area and the user.
+   * Returns `false` before the widgets system is initialized.
+   *
+   * @see https://developers.kommo.com/docs/script-js#selfsystem
+   */
+  system: () => IntegrationSystem | false;
+  /**
    * The method allows user to add custom settings.
    *
    * @see https://developers.kommo.com/docs/script-js#selfset_settings
@@ -437,6 +444,18 @@ export interface AbstractIntegration {
      */
     initMenuPage?: InitMenuPageCallback;
   };
+}
+
+/**
+ * System data of the current page.
+ *
+ * @see https://developers.kommo.com/docs/script-js#selfsystem
+ */
+export interface IntegrationSystem {
+  /**
+   * Area where the widget is rendered, e.g. `lcard` for the lead card.
+   */
+  area?: string;
 }
 
 export interface InitMenuPageParams {

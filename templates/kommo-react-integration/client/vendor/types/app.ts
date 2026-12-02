@@ -425,7 +425,19 @@ type UserConstant = {
   uuid: string;
 };
 
-enum ConstantsKey {
+interface AccountConstant {
+  /**
+   * Account products settings.
+   */
+  products: {
+    /**
+     * The id of the products catalog.
+     */
+    catalog_id: string | number;
+  };
+}
+
+export const enum ConstantsKey {
   /**
    * Key for user-related constant values.
    */
@@ -464,7 +476,7 @@ type Constants = {
   /**
    * Account-specific configuration values.
    */
-  [ConstantsKey.ACCOUNT]: object;
+  [ConstantsKey.ACCOUNT]: AccountConstant;
   /**
    * Information about managers or supervisory roles.
    */
