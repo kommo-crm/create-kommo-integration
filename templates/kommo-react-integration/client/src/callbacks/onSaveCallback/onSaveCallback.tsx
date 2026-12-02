@@ -1,10 +1,11 @@
+import { ConstantsKey } from 'vendor/types/app';
 import { OnSaveCallback } from 'vendor/types/integration-types';
 
 import { i18n } from '@utils/i18n/i18n';
 
 export const onSaveCallback: OnSaveCallback = (self) => {
   self.setSdkCatalogId(
-    (APP.constant as TodoAny)('account').products.catalog_id
+    (APP.constant(ConstantsKey.ACCOUNT) as TodoAny).products.catalog_id
   );
 
   APP.notifications.show_message({

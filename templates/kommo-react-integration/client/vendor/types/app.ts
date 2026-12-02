@@ -425,7 +425,7 @@ type UserConstant = {
   uuid: string;
 };
 
-enum ConstantsKey {
+export const enum ConstantsKey {
   /**
    * Key for user-related constant values.
    */
