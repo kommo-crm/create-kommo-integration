@@ -145,7 +145,8 @@ export interface AbstractIntegration {
    */
   get_settings: () => object;
   /**
-   * Returns system data of the current page: the widget area and the user.
+   * Returns system data of the current page. Only `area` (the widget area)
+   * is typed: the docs don't list the full shape.
    * Returns `false` before the widgets system is initialized.
    *
    * @see https://developers.kommo.com/docs/script-js#selfsystem
